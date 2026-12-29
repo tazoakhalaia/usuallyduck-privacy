@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UsuallyDuck makes mobile games, including Block Beasts: Animal Puzzle.">
+<meta name="theme-color" content="#ffd84d">
+<title>UsuallyDuck</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 17px/1.5 ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; color: #17324d; background: #17698f; }
+
+  header { position: relative; overflow: hidden; text-align: center; padding-top: 48px; background: #ffd84d; }
+  h1 { position: relative; margin: 0; font-size: clamp(44px, 12vw, 80px); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+  .tagline { position: relative; margin: 6px 0 0; font-size: 20px; font-weight: 600; }
+  .sun { position: absolute; left: 50%; top: 70px; width: 340px; height: 340px; margin-left: -170px; border-radius: 50%; background: #ffe58a; }
+  .cloud { position: absolute; width: 130px; fill: #fff6d6; }
+  .c1 { left: 9%; top: 150px; animation: drift 14s ease-in-out infinite alternate; }
+  .c2 { right: 8%; top: 96px; width: 170px; animation: drift 18s ease-in-out infinite alternate-reverse; }
+
+  .pond { position: relative; height: 250px; }
+  .wave { position: absolute; left: 0; bottom: -1px; width: calc(100% + 300px); background-repeat: repeat-x; background-size: 300px 100%; animation: flow 9s linear infinite; }
+  .back { height: 92px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 92' preserveAspectRatio='none'%3E%3Cpath d='M0 14Q75 -8 150 14T300 14V92H0Z' fill='%2358b4d1'/%3E%3C/svg%3E"); animation-duration: 16s; animation-direction: reverse; }
+  .mid { height: 66px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 66' preserveAspectRatio='none'%3E%3Cpath d='M0 14Q75 -8 150 14T300 14V66H0Z' fill='%232f8fb5'/%3E%3C/svg%3E"); animation-duration: 12s; }
+  .front { height: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 36' preserveAspectRatio='none'%3E%3Cpath d='M0 14Q75 -8 150 14T300 14V36H0Z' fill='%2317698f'/%3E%3C/svg%3E"); }
+  .duck { position: absolute; left: 50%; bottom: 24px; width: 210px; margin-left: -88px; animation: bob 3.6s ease-in-out infinite; }
+  .baby { bottom: 36px; width: 84px; margin-left: -172px; animation-duration: 2.8s; animation-delay: -1s; }
+
+  @keyframes flow { to { transform: translateX(-300px); } }
+  @keyframes bob { 50% { transform: translateY(8px) rotate(-2.5deg); } }
+  @keyframes drift { to { transform: translateX(36px); } }
+
+  main { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 24px 20px 56px; }
+  .card { display: flex; align-items: center; gap: 22px; padding: 22px; margin-bottom: 16px; border-radius: 26px; background: #fff; }
+  .art { flex: none; width: 116px; }
+  h2 { margin: 0 0 12px; font-size: 22px; font-weight: 800; line-height: 1.2; }
+  .button { display: inline-block; padding: 12px 22px; border-radius: 14px; background: #ffd84d; box-shadow: 0 4px 0 #dba91c; color: #17324d; font-weight: 800; text-decoration: none; transition: transform .12s, box-shadow .12s; }
+  .button:hover { background: #ffe06e; }
+  .button:active { transform: translateY(4px); box-shadow: 0 0 0 #dba91c; }
+  .contact { margin: 26px 0 0; text-align: center; color: #fff; }
+  .contact h2 { margin-bottom: 4px; }
+  .contact a { color: #ffe58a; font-size: 18px; font-weight: 700; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .contact a:hover { color: #fff; }
+  a:focus-visible { outline: 3px solid #f08a24; outline-offset: 4px; border-radius: 6px; }
+
+  @media (max-width: 460px) {
+    .cloud { width: 90px; } .c1 { left: 2%; top: 170px; } .c2 { right: 2%; top: 150px; }
+    .card { gap: 16px; padding: 18px; } .art { width: 92px; } h2 { font-size: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="duck" viewBox="0 0 210 170">
+    <path d="M160 52C176 46 200 52 202 62C200 74 176 80 158 74Z" fill="#f08a24"/>
+    <path d="M160 64C176 66 190 65 201 63C198 74 176 80 158 74Z" fill="#d06f12"/>
+    <path d="M14 84C28 100 50 102 76 94C92 90 98 82 96 66C92 34 112 14 136 14C160 14 176 32 175 56C174 74 164 82 164 96C168 132 146 162 92 162C40 162 10 130 14 84Z" fill="var(--body)"/>
+    <path d="M17 112C40 146 112 154 163 112C160 142 136 162 92 162C52 162 24 142 17 112Z" fill="var(--shade)"/>
+    <path d="M50 110C74 98 108 100 124 112C114 140 70 142 50 110Z" fill="var(--wing)"/>
+    <path d="M128 15C124 6 130 0 138 2C134 6 136 10 140 14Z" fill="var(--body)"/>
+    <circle cx="147" cy="48" r="7.5" fill="#17324d"/><circle cx="149.500" cy="45.500" r="2.500" fill="#fff"/>
+    <circle cx="138" cy="66" r="7" fill="#ffb59c"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 -10 130 64"><path d="M24 54a22 22 0 0 1 2-44 34 34 0 0 1 60-1 23 23 0 0 1 22 45Z"/></symbol>
+</svg>
+
+<header>
+  <div class="sun"></div>
+  <svg class="cloud c1" viewBox="0 -10 130 64" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="cloud c2" viewBox="0 -10 130 64" aria-hidden="true"><use href="#cloud"/></svg>
+  <h1>UsuallyDuck</h1>
+  <p class="tagline">Games</p>
+  <div class="pond" aria-hidden="true">
+    <div class="wave back"></div>
+    <svg class="duck" viewBox="0 0 210 170" style="--body:#fff;--shade:#e6f0f5;--wing:#d3e4ed"><use href="#duck"/></svg>
+    <svg class="duck baby" viewBox="0 0 210 170" style="--body:#fff3b8;--shade:#f8e08c;--wing:#f3d672"><use href="#duck"/></svg>
+    <div class="wave mid"></div>
+    <div class="wave front"></div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <svg class="art" viewBox="0 0 116 116" aria-hidden="true">
+      <!-- cat, frog, bear, pig -->
+      <path d="M6 22V4L20 10H36L50 4V44a10 10 0 0 1-10 10H16A10 10 0 0 1 6 44Z" fill="#ff9f45"/>
+      <g fill="#6cc04a"><circle cx="74" cy="12" r="9"/><circle cx="98" cy="12" r="9"/><rect x="62" y="10" width="48" height="44" rx="11"/></g>
+      <g fill="#a8704a"><circle cx="14" cy="70" r="9"/><circle cx="42" cy="70" r="9"/><rect x="4" y="66" width="48" height="46" rx="11"/></g>
+      <path d="M62 64L78 68H94L110 64V101a11 11 0 0 1-11 11H73a11 11 0 0 1-11-11Z" fill="#ff8fab"/>
+      <ellipse cx="28" cy="95" rx="11" ry="8" fill="#e3bd97"/><ellipse cx="86" cy="95" rx="11" ry="7.500" fill="#e8638a"/>
+      <g fill="#17324d"><circle cx="19" cy="27" r="3.500"/><circle cx="37" cy="27" r="3.500"/><circle cx="74" cy="14" r="3.500"/><circle cx="98" cy="14" r="3.500"/><circle cx="18" cy="82" r="3.500"/><circle cx="38" cy="82" r="3.500"/><circle cx="76" cy="81" r="3.500"/><circle cx="96" cy="81" r="3.500"/><ellipse cx="28" cy="92" rx="4" ry="3"/><circle cx="82" cy="95" r="2"/><circle cx="90" cy="95" r="2"/></g>
+      <path d="M22 36q3 4 6 0q3 4 6 0M74 34q12 10 24 0" fill="none" stroke="#17324d" stroke-width="2.500" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h2>Block Beasts: Animal Puzzle</h2>
+      <a class="button" href="blockbeasts/">Privacy Policy</a>
+    </div>
+  </section>
+  <section class="contact">
+    <h2>Contact</h2>
+    <a href="mailto:usuallyduck.games@gmail.com">usuallyduck.games@gmail.com</a>
+  </section>
+</main>
+</body>
+</html>
